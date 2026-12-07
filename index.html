@@ -400,6 +400,83 @@
       font-size: 0.94rem;
     }
 
+    /* Pricing / Rates */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(15, 35, 60, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
+    }
+
+    .price-badge {
+      align-self: flex-start;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .price-card h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .price-amount {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .price-amount span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .price-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .earlybird-banner {
+      background: var(--cream);
+      border: 1px solid #fcd34d;
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      color: var(--navy);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .earlybird-banner strong {
+      color: #b45309;
+    }
+
     /* FAQ */
     .faq-list {
       max-width: 820px;
@@ -589,6 +666,7 @@
       <nav class="nav-links">
         <a href="#show">About the Show</a>
         <a href="#librarians">Why Librarians Love It</a>
+        <a href="#rates">Rates</a>
         <a href="#faq">FAQ</a>
         <a href="#book" class="btn btn-gold">Book a Show</a>
       </nav>
@@ -683,7 +761,48 @@
       </div>
     </section>
 
-    <section id="faq">
+    <section id="rates">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Transparent Library Pricing</span>
+          <h2>Show Rates &amp; Earlybird Special</h2>
+          <p>Save when you book multiple branches together or reserve your dates before December 31.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3>Single Show</h3>
+              <div class="price-amount">$695</div>
+            </div>
+            <p>Standard rate for an individual branch performance.</p>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <h3>Two Shows or a &ldquo;Cluster Show&rdquo;</h3>
+              <div class="price-amount">$625 <span>/ show</span></div>
+            </div>
+            <p>Discounted per-show rate when booking two shows or a multi-branch cluster order.</p>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-badge">Best Value</span>
+              <h3 style="margin-top: 0.65rem;">Earlybird + Cluster Show</h3>
+              <div class="price-amount">$590 <span>/ show</span></div>
+            </div>
+            <p>Combines our cluster rate with our Earlybird Special (10% off + an additional 5% cluster discount) when ordered by December 31.</p>
+          </div>
+        </div>
+
+        <div class="earlybird-banner">
+          <strong>*EARLYBIRD SPECIAL:</strong> We are offering a 10% discount if you place an order for a show (or series of shows in your cluster) by December 31. A $200 deposit is required for each show. An ADDITIONAL 5% will be discounted for Earlybird cluster orders.
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt-bg">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Logistics &amp; Planning</span>
