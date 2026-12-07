@@ -527,27 +527,16 @@
       border-color: transparent;
     }
 
-    .form-status {
+    .sent-banner {
       display: none;
       padding: 0.85rem 1rem;
       border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 600;
       text-align: center;
-    }
-
-    .form-status.success {
-      display: block;
       background: #ecfdf5;
       color: #065f46;
       border: 1px solid #a7f3d0;
-    }
-
-    .form-status.error {
-      display: block;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
     }
 
     footer {
@@ -728,9 +717,10 @@
             </p>
           </div>
 
-          <form id="bookingForm" action="https://formsubmit.co/bcct503@gmail.com" method="POST">
+          <form action="https://formsubmit.co/bcct503@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="New Detective Diggs Library Booking Inquiry" />
             <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="https://bcct503.github.io/detective-digs/?sent=1#book" />
             <div class="form-row">
               <div>
                 <label for="name">Your Name</label>
@@ -755,10 +745,12 @@
               <label for="notes">Notes (Number of branches, questions)</label>
               <textarea id="notes" name="Notes" rows="3" placeholder="Tell us a bit about your space or program goals..."></textarea>
             </div>
-            <button type="submit" id="submitBtn" class="btn btn-gold" style="width: 100%; justify-content: center;">
+            <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center;">
               Send Booking Inquiry
             </button>
-            <div id="formStatus" class="form-status"></div>
+            <div id="sentBanner" class="sent-banner">
+              Inquiry sent! Bridge City Children's Theatre will reply within one business day.
+            </div>
           </form>
         </div>
       </div>
@@ -771,49 +763,9 @@
   </footer>
 
   <script>
-    document.getElementById('bookingForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const form = e.target;
-      const btn = document.getElementById('submitBtn');
-      const status = document.getElementById('formStatus');
-
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      status.className = 'form-status';
-      status.textContent = '';
-
-      try {
-        const response = await fetch('https://formsubmit.co/ajax/bcct503@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: 'Detective Diggs Booking Inquiry - ' + document.getElementById('library').value.trim(),
-            Name: document.getElementById('name').value.trim(),
-            Library: document.getElementById('library').value.trim(),
-            Email: document.getElementById('email').value.trim(),
-            'Preferred Month / Week': document.getElementById('timeframe').value.trim() || 'Flexible',
-            Notes: document.getElementById('notes').value.trim() || 'None'
-          })
-        });
-
-        if (response.ok) {
-          status.className = 'form-status success';
-          status.textContent = "Inquiry sent! Bridge City Children's Theatre will reply within one business day.";
-          form.reset();
-        } else {
-          throw new Error('Submission failed');
-        }
-      } catch (err) {
-        status.className = 'form-status error';
-        status.textContent = 'Something went wrong. Please click the Direct Booking email link to send directly.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send Booking Inquiry';
-      }
-    });
+    if (window.location.search.indexOf('sent=1') !== -1) {
+      document.getElementById('sentBanner').style.display = 'block';
+    }
   </script>
 </body>
 </html>
